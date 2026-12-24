@@ -46,6 +46,10 @@
             opacity: 0.9;
         }
 
+        .header p {
+            text-align: center;
+        }
+
         .content {
             padding: 40px;
         }
@@ -130,7 +134,7 @@
         <div class="header">
             <h1>Politique de Confidentialité</h1>
             <p>Application Luneya</p>
-            <p style="font-size: 0.9em; margin-top: 10px;">Dernière mise à jour : 24 décembre 2026</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Dernière mise à jour : 24 décembre 2026 · <a href="anciennes-versions.html" style="color: inherit; text-decoration: underline;">Versions précédentes de l'app</a></p>
         </div>
 
         <div class="content">
@@ -155,7 +159,7 @@
                 <li>Historique des séances de méditation écoutées</li>
                 <li>Durée d'utilisation de l'application</li>
                 <li>Préférences de contenu (histoires, musique, méditations favorites)</li>
-                <li>Si vous avez un compte : vos favoris et les séances écoutées (quelle séance, quand, et où elle s'est arrêtée), gardés avec votre compte pour les retrouver après une réinstallation ou sur un autre appareil. Votre humeur et vos réponses restent sur votre téléphone.</li>
+                <li>Si vous avez un compte : vos favoris et les séances écoutées (quelle séance, quand, et où elle s'est arrêtée), gardés avec votre compte pour les retrouver après une réinstallation ou sur un autre appareil. Votre humeur et vos réponses ne sont pas gardées avec votre compte : elles restent sur votre téléphone, sauf si vous acceptez l'aide de l'IA (section 13), et en dehors du retour anonyme décrit ci-dessous.</li>
                 <li>Après une soirée du rituel : un retour anonyme (la séance, l'humeur choisie, si elle a été écoutée jusqu'au bout, si elle vous a fait du bien, et votre nuit), compté sans aucun identifiant, pour que Lumi choisisse mieux les séances</li>
                 <li>Données de progression et statistiques d'utilisation</li>
                 <li>Utilisation du minuteur Pomodoro (durée des sessions, pauses, statistiques de productivité)</li>
@@ -165,23 +169,26 @@
             <h3>1.3 Données de journaling</h3>
             <div class="security-box">
                 <p><strong>🔒 Protection renforcée de vos journaux personnels :</strong></p>
-                <p>Lorsque vous utilisez la fonctionnalité de journaling, nous collectons et stockons vos entrées de journal de manière hautement sécurisée :</p>
+                <p>Lorsque vous utilisez la fonctionnalité de journaling, nous collectons et stockons vos entrées de journal de manière sécurisée :</p>
                 <ul>
                     <li><strong>Contenu des journaux</strong> : vos entrées textuelles quotidiennes</li>
                     <li><strong>Dates et horodatages</strong> : dates de création et modification de vos entrées</li>
                     <li><strong>Métadonnées</strong> : informations techniques liées à vos journaux</li>
                 </ul>
-                <p><strong>Important :</strong> Vos journaux sont chiffrés (AES-256) sur votre téléphone avant d'être envoyés et stockés. Sur nos serveurs, ils ne sont conservés que chiffrés et ne sont accessibles qu'à votre compte. Nous ne lisons pas vos journaux.</p>
+                <p><strong>Important :</strong> Vos journaux sont chiffrés (AES-256) sur votre téléphone avant d'être envoyés et stockés. Sur nos serveurs, ils ne sont conservés que chiffrés, et aucun autre compte ne peut y accéder. La clé qui les ouvre est créée au hasard sur votre téléphone et gardée par lui (trousseau iCloud d'Apple, ou sauvegarde de votre appareil Android) : nous ne l'avons pas, et nous ne pouvons donc pas lire vos journaux. Si cette clé est perdue, par exemple en passant d'un iPhone à un Android, personne ne peut les récupérer. Les dates et les étapes remplies (humeur, note, dessin) ne sont pas chiffrées.</p>
             </div>
 
             <h3>1.4 Données analytiques</h3>
-            <p>Nous utilisons Firebase Analytics pour comprendre l'utilisation de l'application :</p>
+            <p>Seulement si vous l'acceptez, nous utilisons Firebase Analytics (Google) pour comprendre l'utilisation de l'application. Sans votre accord, aucune de ces statistiques n'est envoyée. Vous pouvez changer d'avis à tout moment dans les Paramètres de l'application, rubrique « Confidentialité ». Avec votre accord :</p>
             <ul>
                 <li>Événements d'interaction avec l'application</li>
-                <li>Données de session (UUID anonymisé)</li>
-                <li>Rapports de crash et erreurs techniques</li>
+                <li>Séances et écrans ouverts, séances commencées et terminées, abonnement</li>
+                <li>Un identifiant technique de l'application sur votre appareil, qui n'est pas relié à votre compte Luneya</li>
                 <li>Statistiques d'utilisation des fonctionnalités (méditation, journaling, Pomodoro)</li>
             </ul>
+            <p>Vos réponses pendant les séances, votre humeur, vos nuits, ce que vous écrivez et l'affichage du message d'aide (3114) ne sont jamais envoyés dans ces statistiques, et elles ne servent pas à la publicité.</p>
+            <p>En cas de plantage, un rapport technique (modèle de l'appareil, version, endroit de l'erreur) est envoyé à Firebase Crashlytics (Google) pour corriger le problème, sans votre nom ni vos réponses.</p>
+            <p>Cette version de l'application n'utilise aucun outil de mesure publicitaire. Les versions plus anciennes utilisaient Tenjin pour mesurer nos publicités : mettez l'application à jour pour que ce ne soit plus le cas.</p>
 
             <h2>2. Comment nous utilisons vos informations</h2>
             
@@ -208,6 +215,8 @@
             <ul>
                 <li><strong>Firebase (Google)</strong> : authentification, base de données chiffrée, analytics</li>
                 <li><strong>Services cloud</strong> : hébergement et stockage sécurisé avec chiffrement</li>
+                <li><strong>RevenueCat</strong> : gestion des abonnements (identifiant du compte, historique des achats). Le paiement passe par Apple ou Google : nous ne voyons jamais votre carte bancaire</li>
+                <li><strong>Anthropic</strong> : l'IA de Lumi, seulement avec votre accord (section 13)</li>
             </ul>
             <p><strong>Note importante :</strong> Vos journaux sont chiffrés sur votre téléphone avant d'être envoyés à Firebase : nos prestataires ne stockent que leur version chiffrée.</p>
 
@@ -223,8 +232,7 @@
                 <li>Authentification sécurisée via Firebase Auth</li>
                 <li>Accès restreint aux données personnelles</li>
                 <li>Surveillance régulière des systèmes</li>
-                <li>Sessions sécurisées avec UUID de suivi</li>
-                <li>Algorithmes de chiffrement conformes aux standards industriels</li>
+                                <li>Algorithmes de chiffrement conformes aux standards industriels</li>
             </ul>
 
             <div class="security-box">
@@ -233,8 +241,8 @@
                 <ul>
                     <li>Ils sont chiffrés sur votre téléphone avant d'être envoyés</li>
                     <li>Sur nos serveurs, ils ne sont conservés que chiffrés</li>
-                    <li>Dans notre base de données, seul votre compte peut y accéder</li>
-                    <li>Nous ne lisons pas vos journaux et ne les partageons avec personne</li>
+                    <li>Dans notre base de données, aucun autre compte ne peut y accéder</li>
+                    <li>Nous n'avons pas la clé : nous ne pouvons pas lire vos journaux, et nous ne les partageons avec personne</li>
                 </ul>
             </div>
 
@@ -255,7 +263,7 @@
                 <li><strong>Accéder</strong> à vos données personnelles, y compris vos journaux chiffrés</li>
                 <li><strong>Rectifier</strong> vos informations inexactes</li>
                 <li><strong>Supprimer</strong> votre compte et toutes vos données, y compris vos journaux</li>
-                <li><strong>Exporter</strong> vos données (portabilité), y compris vos journaux dans un format lisible</li>
+                <li><strong>Exporter</strong> vos données (portabilité), y compris vos journaux, que nous ne pouvons remettre que chiffrés : ils se lisent dans l'application</li>
                 <li><strong>Vous opposer</strong> au traitement de vos données</li>
                 <li><strong>Retirer votre consentement</strong> à tout moment</li>
             </ul>
@@ -268,13 +276,13 @@
             <ul>
                 <li>Maintenir votre session active</li>
                 <li>Mémoriser vos préférences</li>
-                <li>Analyser l'utilisation de l'application</li>
+                <li>Analyser l'utilisation de l'application, seulement si vous l'acceptez</li>
                 <li>Synchroniser vos données de journaling et Pomodoro, vos favoris et vos séances entre appareils</li>
             </ul>
 
             <h2>8. Confidentialité des mineurs</h2>
             
-            <p>Luneya n'est pas destinée aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles d'enfants. Si vous pensez qu'un enfant nous a fourni des données, contactez-nous immédiatement.</p>
+            <p>Luneya n'est pas destinée aux personnes de moins de 15 ans. Nous ne collectons pas sciemment de données personnelles d'enfants. Si vous pensez qu'un enfant nous a fourni des données, contactez-nous immédiatement.</p>
 
             <h2>9. Transferts internationaux</h2>
             
@@ -303,6 +311,9 @@
 
             <h3>Apple Sign-In</h3>
             <p>Si vous utilisez Apple Sign-In, la politique de confidentialité d'Apple s'applique : <a href="https://www.apple.com/legal/privacy/" target="_blank">https://www.apple.com/legal/privacy/</a></p>
+
+            <h3>RevenueCat</h3>
+            <p>Politique de confidentialité : <a href="https://www.revenuecat.com/privacy" target="_blank">https://www.revenuecat.com/privacy</a></p>
 
             <h2>13. Intelligence Artificielle</h2>
             
